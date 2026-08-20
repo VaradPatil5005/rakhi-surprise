@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff4f83" />
+  <meta name="description" content="A Raksha Bandhan surprise from Varad" />
+  <title>A Little Surprise For My Sister</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="petal-layer" aria-hidden="true"></div>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Turn music on or off" aria-pressed="false">
+    <span id="musicIcon">♫</span><span id="musicText">Music</span>
+  </button>
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/audio/labyrinth.mp3" type="audio/mpeg">
+  </audio>
+
+  <main>
+    <section class="screen lock-screen" id="lockScreen" aria-labelledby="lockTitle">
+      <div class="lock-card glass">
+        <div class="rakhi-orb" aria-hidden="true"><span>✦</span></div>
+        <p class="eyebrow">Rakhi Special · Made with love</p>
+        <h1 id="lockTitle">A Little Surprise<br>for My Sister <span>💖</span></h1>
+        <p class="intro-copy">A tiny world of memories, teasing and love is waiting inside.</p>
+        <div class="password-dots" id="passwordDots" aria-label="Password length"></div>
+        <p class="hint">Hint: Your brother's name <span>😉</span></p>
+        <div class="keyboard" id="keyboard" aria-label="Alphabet keyboard"></div>
+        <p class="password-message" id="passwordMessage" role="status" aria-live="polite"></p>
+        <button class="text-button" id="clearPassword" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="site-content is-hidden" id="siteContent">
+      <section class="hero section-pad" id="home">
+        <div class="hero-card">
+          <p class="eyebrow">For the best sisters ever</p>
+          <h2>Happy Raksha Bandhan,<br><span>my favourite people.</span></h2>
+          <p>We fight, laugh, steal snacks and still choose each other—every single time.</p>
+          <button class="primary-btn" id="startJourney" type="button">Open your surprise <span>↓</span></button>
+        </div>
+        <div class="hero-art">
+          <div class="sun" aria-hidden="true"></div><div class="cloud cloud-one" aria-hidden="true"></div><div class="cloud cloud-two" aria-hidden="true"></div>
+          <div class="hero-photo"><img src="assets/cover/cover-siblings.jpg" alt="Varad with his sisters"></div>
+        </div>
+      </section>
+
+      <section class="section-pad memories-section" id="memories">
+        <div class="section-heading">
+          <p class="eyebrow">The good old days</p>
+          <h2>Press for memories <span>📸</span></h2>
+          <p>Tap a photo to reveal it.</p>
+        </div>
+        <div class="memory-grid" id="memoryGrid">
+          <button class="photo-card warm" type="button" style="background-image:url('assets/memories/memory-01.jpg')" data-photo="assets/memories/memory-01.jpg" data-label="The beginning">
+            <span class="reveal-cover"><span class="reveal-icon">📸</span><small>Tap to reveal</small></span>
+          </button>
+          <button class="photo-card cool" type="button" style="background-image:url('assets/memories/memory-02.jpg')" data-photo="assets/memories/memory-02.jpg" data-label="That silly moment">
+            <span class="reveal-cover"><span class="reveal-icon">📸</span><small>Tap to reveal</small></span>
+          </button>
+          <button class="photo-card rose" type="button" style="background-image:url('assets/memories/memory-03.jpg')" data-photo="assets/memories/memory-03.jpg" data-label="Festival vibes">
+            <span class="reveal-cover"><span class="reveal-icon">📸</span><small>Tap to reveal</small></span>
+          </button>
+          <button class="photo-card mint" type="button" style="background-image:url('assets/memories/memory-04.jpg')" data-photo="assets/memories/memory-04.jpg" data-label="An adventure together">
+            <span class="reveal-cover"><span class="reveal-icon">📸</span><small>Tap to reveal</small></span>
+          </button>
+          <button class="photo-card sky" type="button" style="background-image:url('assets/memories/memory-05.jpg')" data-photo="assets/memories/memory-05.jpg" data-label="Just us">
+            <span class="reveal-cover"><span class="reveal-icon">📸</span><small>Tap to reveal</small></span>
+          </button>
+          <button class="photo-card warm" type="button" style="background-image:url('assets/memories/memory-06.jpg')" data-photo="assets/memories/memory-06.jpg" data-label="Straight to the heart">
+            <span class="reveal-cover"><span class="reveal-icon">📸</span><small>Tap to reveal</small></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section-pad rasmalai-section" id="rasmalaiSection">
+        <div class="section-heading center">
+          <p class="eyebrow">A sweet break</p>
+          <h2>Rasmalai for my sisters <span>🍮</span></h2>
+          <p>“Bhai, rasmalai kha lo!” — Tap the rasmalai to take bites.</p>
+        </div>
+        <div class="rasmalai-stage">
+          <div class="speech left-speech">Eat bro,<br>rasmalai for you! <span>😋</span></div>
+          <button class="rasmalai" id="rasmalai" type="button" aria-label="Tap to take a rasmalai bite">
+            <span class="plate"></span><span class="milk"></span><span class="sweet"></span><span class="pistachio p1"></span><span class="pistachio p2"></span><span class="pistachio p3"></span>
+          </button>
+          <div class="speech right-speech">One more bite,<br>bhai! <span>🤭</span></div>
+        </div>
+        <p class="rasmalai-status" id="rasmalaiStatus" role="status" aria-live="polite">0 bites taken. The rasmalai is safe… for now!</p>
+      </section>
+
+      <section class="section-pad wish-section" id="wish">
+        <div class="wish-layout">
+          <div class="rakhi-illustration">
+            <div class="heart-float">♥</div><div class="sparkle s1">✦</div><div class="sparkle s2">✦</div>
+            <div class="girl"><span class="head"></span><span class="hair"></span><span class="body"></span><span class="arm arm-one"></span><span class="arm arm-two"></span></div>
+            <div class="boy"><span class="head"></span><span class="hair"></span><span class="body"></span><span class="arm"></span><span class="wrist"></span></div>
+            <div class="rakhi-thread"></div><div class="rakhi-knot">✦</div>
+          </div>
+          <div class="wish-copy">
+            <p class="eyebrow">A rakhi promise</p>
+            <h2>Make a wish <span>✨</span></h2>
+            <p>Tap the button and make one wish for your brother. He will try his best… unless it is “buy me everything.”</p>
+            <button class="primary-btn" id="wishButton" type="button">Make my wish</button>
+            <p class="wish-result" id="wishResult" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="varad-strip">
+          <div><p class="eyebrow">Proof that he is trying</p><h3>Varad: officially the<br>best brother <span>😌</span></h3></div>
+          <div class="varad-photos">
+            <div class="mini-photo"><img src="assets/varad/varad-01.jpg" alt="Varad"></div>
+            <div class="mini-photo second"><img src="assets/varad/varad-02.jpg" alt="Varad"></div>
+            <div class="mini-photo third"><img src="assets/varad/varad-03.jpg" alt="Varad"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad fun-section" id="fun">
+        <div class="section-heading center">
+          <p class="eyebrow">Sister facts, according to Varad</p>
+          <h2>Tap the popping boards <span>🎈</span></h2>
+        </div>
+        <div class="joke-grid" id="jokeGrid">
+          <button class="joke-card" type="button"><span class="joke-number">01</span><strong>Drama Queen Alert</strong><p>Five minutes ki story = full web series.</p></button>
+          <button class="joke-card" type="button"><span class="joke-number">02</span><strong>Always Right</strong><p>Sister kabhi galat nahi hoti… bas brother samajh nahi paata.</p></button>
+          <button class="joke-card" type="button"><span class="joke-number">03</span><strong>Snack Inspector</strong><p>Mere snacks “our snacks” kaise ban jaate hain?</p></button>
+          <button class="joke-card" type="button"><span class="joke-number">04</span><strong>Evidence Please</strong><p>Bhai bole “maine nahi kiya” — case already solved.</p></button>
+          <button class="joke-card" type="button"><span class="joke-number">05</span><strong>Favourite Nuisance</strong><p>Thodi annoying ho… but very, very loved.</p></button>
+          <button class="joke-card" type="button"><span class="joke-number">06</span><strong>Forever Team</strong><p>Fight kitni bhi ho, family squad humesha saath.</p></button>
+        </div>
+      </section>
+
+      <section class="section-pad note-section" id="note">
+        <article class="letter">
+          <div class="letter-pin">♥</div>
+          <p class="eyebrow">A note for you</p>
+          <h2>Dear Sisters,</h2>
+          <p>We may fight over silly things, argue about food, disturb each other, and pretend we do not care—but life would be incomplete without you.</p>
+          <p>Thank you for making every day louder, happier and more memorable. I may not say it all the time, but you are truly special to me.</p>
+          <p>On this Raksha Bandhan, I promise to keep troubling you, protecting you, supporting you and standing beside you whenever you need me.</p>
+          <p class="signature">With lots of love,<br><strong>Varad</strong></p>
+        </article>
+      </section>
+
+      <footer class="finale">
+        <div class="finale-glow"></div>
+        <p class="eyebrow">Made only for you</p>
+        <div class="finale-photo"><img src="assets/final/final-love.jpg" alt="Varad with his sisters"></div>
+        <h2>Just for you,<br>my sister <span>💗</span></h2>
+        <p>No matter where life takes us, you will always have your brother.</p>
+        <button class="primary-btn light" id="replay" type="button">Replay the surprise ↑</button>
+        <small>Happy Raksha Bandhan · Varad</small>
+      </footer>
+    </section>
+  </main>
+
+  <dialog class="welcome-modal" id="welcomeModal" aria-labelledby="welcomeTitle">
+    <div class="modal-confetti" aria-hidden="true">✦ ♥ ✦ ♥ ✦</div>
+    <p class="eyebrow">The password worked!</p>
+    <h2 id="welcomeTitle">Happy Raksha Bandhan<br>to My Sisters <span>❤️</span></h2>
+    <p>This little surprise is made only for you. Ready?</p>
+    <button class="primary-btn" id="enterSurprise" type="button">Yes, show me! ✨</button>
+  </dialog>
+
+  <dialog class="photo-modal" id="photoModal" aria-label="Memory preview">
+    <button class="modal-close" id="closePhoto" type="button" aria-label="Close photo preview">×</button>
+    <img id="photoPreview" alt="Memory" />
+    <p id="photoLabel"></p>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
