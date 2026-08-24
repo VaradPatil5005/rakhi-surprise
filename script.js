@@ -12,11 +12,22 @@ const musicIcon = document.getElementById('musicIcon');
 let entered = '';
 let unlocked = false;
 
-'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(letter => {
-  const key = document.createElement('button');
-  key.type = 'button'; key.className = 'key'; key.textContent = letter;
-  key.addEventListener('click', () => addLetter(letter));
-  keyboard.appendChild(key);
+const KEYBOARD_ROWS = [
+  ['Q','W','E','R','T','Y','U','I','O','P'],
+  ['A','S','D','F','G','H','J','K','L'],
+  ['Z','X','C','V','B','N','M']
+];
+
+KEYBOARD_ROWS.forEach(row => {
+  const rowEl = document.createElement('div');
+  rowEl.className = 'keyboard-row';
+  row.forEach(letter => {
+    const key = document.createElement('button');
+    key.type = 'button'; key.className = 'key'; key.textContent = letter;
+    key.addEventListener('click', () => addLetter(letter));
+    rowEl.appendChild(key);
+  });
+  keyboard.appendChild(rowEl);
 });
 
 function drawDots() {
